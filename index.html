@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1Click - Punto de Venta</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de Login -->
+        <div id="login-view" class="view active">
+            <div class="login-card">
+                <div class="logo-area">
+                    <div class="logo-icon">A1</div>
+                    <h1>A1Click</h1>
+                    <p>Acceso al Sistema POS</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div id="login-error" class="error-message"></div>
+                    <button type="submit" class="btn-primary" id="login-btn">
+                        <span class="btn-text">Iniciar Sesión</span>
+                        <span class="loader"></span>
+                    </button>
+                </form>
+                <div class="demo-info">
+                    <p><strong>Demo Mode</strong>: Usa <code>admin</code> / <code>1234</code></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de POS -->
+        <div id="pos-view" class="view">
+            <header class="pos-header">
+                <div class="header-logo">
+                    <div class="logo-icon small">A1</div>
+                    <h2>A1Click POS</h2>
+                </div>
+                <div class="header-user">
+                    <span id="current-user-name">Usuario</span>
+                    <button id="logout-btn" class="btn-secondary">Salir</button>
+                </div>
+            </header>
+            
+            <main class="pos-container">
+                <!-- Lista de Productos -->
+                <section class="products-section">
+                    <div class="section-header">
+                        <h3>Catálogo de Productos</h3>
+                        <input type="text" id="search-product" class="search-input" placeholder="Buscar producto...">
+                    </div>
+                    <div class="products-grid" id="products-grid">
+                        <!-- Productos generados dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- Carrito / Venta -->
+                <section class="cart-section">
+                    <div class="cart-card">
+                        <h3>Orden Actual</h3>
+                        <div class="cart-items" id="cart-items">
+                            <!-- Items del carrito -->
+                            <div class="empty-cart-message">El carrito está vacío</div>
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal">$0</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="cart-total">$0</span>
+                            </div>
+                        </div>
+                        <button id="checkout-btn" class="btn-primary checkout-btn" disabled>
+                            Procesar Venta
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Notificación de Éxito -->
+        <div id="toast-notification" class="toast">
+            <div class="toast-content">
+                <span class="toast-icon">✓</span>
+                <span id="toast-message">Venta procesada con éxito</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
